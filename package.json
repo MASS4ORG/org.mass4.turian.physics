@@ -1,6 +1,6 @@
 {
   "id": "org.mass4.turian.physics",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "displayName": "3D Physics",
   "description": "Rigid bodies, colliders, materials, queries, triggers, joints, character controller and wheels behind a swappable backend.",
   "author": "MASS4",
