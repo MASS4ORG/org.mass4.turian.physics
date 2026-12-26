@@ -31,9 +31,11 @@ public interface IPhysicsWorldFactory
 
 /// <summary>Names the world factory a loaded backend brick provides.</summary>
 [AttributeUsage(AttributeTargets.Assembly)]
-public sealed class PhysicsWorldFactoryAttribute(Type factoryType) : Attribute
+public sealed class PhysicsWorldFactoryAttribute(
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] Type factoryType) : Attribute
 {
     /// <summary>The factory type, with a public parameterless constructor.</summary>
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public Type FactoryType { get; } = factoryType;
 }
 

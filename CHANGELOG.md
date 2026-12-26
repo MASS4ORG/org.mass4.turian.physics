@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+- Added: query hits tell triggers from solid colliders.
 - Changed: the physics world is a session subsystem.
+- Fixed: scenes with physics queries open outside Play.
+- Fixed: physics runs in NativeAOT games.
 
 ## [1.0.0]
 

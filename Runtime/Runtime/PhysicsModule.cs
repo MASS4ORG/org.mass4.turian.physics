@@ -15,13 +15,13 @@ public sealed class PhysicsModule : IEngineServiceModule
             scope.Services?.GetService<SimulationClock>(), scope.Services?.GetService<IPhysicsWorldFactory>(),
             scope.Services?.GetService<IAssetLoader>()));
         services.AddSingleton<IPhysicsQueryBackend>(static sp =>
-            new SessionPhysicsQueries(sp.GetRequiredService<ISessionLifetime>()));
+            new SessionPhysicsQueries(sp.GetService<ISessionLifetime>()));
     }
 
-    /// <summary>Answers queries from the running session's world, and misses between sessions.</summary>
-    sealed class SessionPhysicsQueries(ISessionLifetime lifetime) : IPhysicsQueryBackend
+    /// <summary>Answers queries from the running session's world, and misses between sessions or in a host without any, such as an editor.</summary>
+    sealed class SessionPhysicsQueries(ISessionLifetime? lifetime) : IPhysicsQueryBackend
     {
-        IPhysicsQueryBackend? Current => lifetime.Session?.Find(typeof(PhysicsScene)) as PhysicsScene;
+        IPhysicsQueryBackend? Current => lifetime?.Session?.Find(typeof(PhysicsScene)) as PhysicsScene;
 
         public IEnumerable<PhysicsHit> RaycastAll(Ray ray, float maxDistance) =>
             Current?.RaycastAll(ray, maxDistance) ?? [];

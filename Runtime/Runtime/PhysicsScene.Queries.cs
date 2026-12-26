@@ -155,7 +155,7 @@ public sealed partial class PhysicsScene : IPhysicsQueryBackend
 
     IEnumerable<PhysicsHit> IPhysicsQueryBackend.RaycastAll(Ray ray, float maxDistance) =>
         RaycastAll(ray.Origin, ray.Direction, maxDistance).Where(static hit => hit.Node is not null)
-            .Select(static hit => new PhysicsHit(hit.Node!, hit.Point, hit.Normal, hit.Distance));
+            .Select(ToCoreHit);
 
     IEnumerable<Node> IPhysicsQueryBackend.OverlapBox(Bounds bounds) =>
         OverlapBox(bounds.Center, bounds.Size * 0.5f, Quaternion.Identity).Select(static c => c.Node)
@@ -172,8 +172,13 @@ public sealed partial class PhysicsScene : IPhysicsQueryBackend
         World.CastShape(new ShapeCastInput(ShapeDesc.Box(bounds.Size), bounds.Center, Quaternion.Identity,
             bounds.Center + unit * length, CollisionFilter.Default, Settings.QueriesHitTriggers), ref collector);
         return ToHits(collector, length).Where(static hit => hit.Node is not null)
-            .Select(static hit => new PhysicsHit(hit.Node!, hit.Point, hit.Normal, hit.Distance));
+            .Select(ToCoreHit);
     }
+
+    static PhysicsHit ToCoreHit(RaycastHit hit) => new(hit.Node!, hit.Point, hit.Normal, hit.Distance)
+    {
+        IsTrigger = hit.Collider.IsTrigger,
+    };
 
     bool Cast(in ShapeDesc shape, Vector3 origin, Quaternion orientation, Vector3 direction, float maxDistance,
         LayerMask? layerMask, QueryTriggerInteraction triggers, out RaycastHit hit)
